@@ -1,0 +1,59 @@
+<%- include("partials/header") %>
+
+<main class="container">
+  <div class="card">
+    <form
+      action="/search"
+      method="get"
+      style="display: flex; gap: 8px; align-items: center"
+    >
+      <input
+        type="search"
+        name="q"
+        value="<%= query %>"
+        placeholder="Buscar anime (ex: naruto, one piece)"
+        style="flex: 1; padding: 8px"
+        required
+      />
+      <button type="submit" class="btn">Buscar</button>
+    </form>
+    <% if (error) { %>
+    <p style="color: #b91c1c; margin-top: 8px"><%= error %></p>
+    <% } %>
+  </div>
+
+  <div style="height: 16px"></div>
+
+  <div class="posts-grid">
+    <% items.forEach(item => { %>
+    <article class="post-card">
+      <% if (item.poster) { %>
+      <img
+        src="<%= item.poster %>"
+        alt="<%= item.title %>"
+        style="
+          width: 100%;
+          border-radius: 8px;
+          object-fit: cover;
+          height: 220px;
+        "
+      />
+      <% } %>
+      <h3 style="margin: 8px 0 4px 0">
+        <a href="/anime/<%= item.id %>"><%= item.title %></a>
+      </h3>
+      <p class="meta" style="font-size: 0.9rem; color: #6b7280">
+        <%= item.synopsis ? (item.synopsis.length > 200 ?
+        item.synopsis.substring(0,200) + '...' : item.synopsis) : 'Sem sinopse.'
+        %>
+      </p>
+      <div style="margin-top: 8px">
+        <a href="/anime/<%= item.id %>" class="btn">Ver detalhes</a>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+</main>
+
+<%- include("partials/footer") %>
+<script src="/js/scripts.js"></script>

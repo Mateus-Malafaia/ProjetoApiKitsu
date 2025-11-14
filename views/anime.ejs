@@ -1,0 +1,35 @@
+<%- include("partials/header") %>
+
+<main class="container">
+  <% if (error) { %>
+  <p style="color: #b91c1c"><%= error %></p>
+  <% } else if (!anime) { %>
+  <p>Anime não disponível.</p>
+  <% } else { %>
+  <div class="card" style="display: flex; gap: 20px; flex-wrap: wrap">
+    <div style="min-width: 260px; max-width: 320px">
+      <% if (anime.posterLarge) { %>
+      <img
+        src="<%= anime.posterLarge %>"
+        alt="<%= anime.title %>"
+        style="width: 100%; border-radius: 8px"
+      />
+      <% } %>
+    </div>
+    <div style="flex: 1; min-width: 260px">
+      <h1><%= anime.title %></h1>
+      <p class="meta">
+        Tipo: <%= anime.showType %> • Episódios: <%= anime.episodes %> • Status:
+        <%= anime.status %>
+      </p>
+      <p style="margin-top: 12px"><%= anime.synopsis %></p>
+
+      <div style="margin-top: 16px">
+        <a href="/" class="btn btn-secondary">Voltar</a>
+      </div>
+    </div>
+  </div>
+  <% } %>
+</main>
+
+<%- include("partials/footer") %>
